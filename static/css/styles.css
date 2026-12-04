@@ -1,0 +1,46 @@
+:root{
+  --primary:#1976D2;
+  --accent:#7b61ff;
+  --bg:#f8fafc;
+  --muted:#666;
+}
+*{box-sizing:border-box}
+body { font-family: Inter, Arial, sans-serif; margin:0; background:var(--bg); color:#222; }
+.container { max-width:1140px; margin:0 auto; padding:20px; }
+.topbar{background:linear-gradient(90deg,var(--primary),#2a7ae2); color:white; padding:10px 0; box-shadow: 0 4px 12px rgba(0,0,0,.06);}
+.nav-inner{display:flex; align-items:center; justify-content:space-between;}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-title{color:white; font-weight:700; text-decoration:none; font-size:18px}
+.logo{width:36px; height:36px}
+.nav-links a{color:white; text-decoration:none; margin-left:18px; font-weight:600}
+.hero{padding:40px 0; background:linear-gradient(135deg,#6f5efc, #7b61ff); color:white; border-radius:8px; margin-top:20px}
+.hero-inner{display:flex; align-items:center; justify-content:space-between;}
+.hero-left{max-width:60%}
+.hero h1{font-size:48px; margin:0 0 12px}
+.hero p.lead{font-size:18px; opacity:.95}
+.ctas .btn{margin-right:10px}
+.hero-right img.hero-img{width:320px; border-radius:12px; opacity:.95}
+
+.features{padding:40px 0}
+.feature-grid{display:flex; gap:18px; margin-top:12px}
+.feature{background:white; padding:18px; border-radius:8px; box-shadow:0 6px 20px rgba(35,40,50,.06); flex:1}
+
+.content-card{background:white; padding:20px; border-radius:10px; box-shadow:0 6px 18px rgba(20,30,60,.06); margin-top:20px}
+.auth-card{max-width:420px; margin:24px auto; padding:20px; background:white; border-radius:8px}
+.auth-card input, .auth-card label{display:block; width:100%}
+.auth-card input{padding:8px; margin:6px 0 12px; border-radius:6px; border:1px solid #ddd}
+
+.form-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+.form-grid label{font-weight:600; margin-bottom:4px}
+.form-actions{grid-column:1/-1; display:flex; gap:12px; margin-top:8px}
+
+.btn{padding:10px 14px; border-radius:10px; text-decoration:none; display:inline-block; border:none; cursor:pointer}
+.btn.primary{background:var(--primary); color:white}
+.btn.outline{background:transparent; border:2px solid rgba(25,118,210,.12); color:var(--primary)}
+
+.flash {padding:10px; margin:8px 0; border-radius:6px}
+.flash.success{background:#e9f7ef; color:#0f5132}
+.flash.danger{background:#fdecea; color:#7a1b1b}
+.footer{padding:18px 0; text-align:center; margin-top:24px; color:#666}
+
+.history-item{background:#fafafa; padding:10px; margin-top:8px; border-radius:6px}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #1771b0 0%, #f8f9ff 100%);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .result-card {
+    max-width: 900px;
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 50px 60px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    font-weight: 800;
+    font-size: 2rem;
+  }
+
+  .text-danger-glow {
+    color: #dc3545;
+    text-shadow: 0 0 8px rgba(220, 53, 69, 0.4);
+  }
+
+  .text-success-glow {
+    color: #198754;
+    text-shadow: 0 0 8px rgba(25, 135, 84, 0.4);
+  }
+
+  .lead {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  .info-section {
+    margin-top: 35px;
+    text-align: left;
+    background: #f9fbff;
+    border-radius: 15px;
+    padding: 20px 25px;
+    border-left: 5px solid #0d6efd;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+  }
+
+  .info-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .info-section h4 {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 10px;
+  }
+
+  .info-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .info-section li {
+    margin-bottom: 6px;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .btn {
+    border-radius: 12px;
+    padding: 12px 30px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: 0.3s;
+  }
+
+  .btn-outline-primary {
+    border: 2px solid #0d6efd;
+    color: #0d6efd;
+  }
+
+  .btn-outline-primary:hover {
+    background: #0d6efd;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+</style>
+
+<div class="result-card text-center">
+  {% if label == "High Risk" %}
+    <h2 class="text-danger-glow"><i class="bi bi-heartbreak-fill"></i> {{ label }}</h2>
+    <p class="lead">Your heart disease risk is <strong>{{ risk }}%</strong>. Please consult a cardiologist immediately and follow preventive measures.</p>
+
+    <div class="info-section">
+      <h4>👩‍⚕️ Recommended Cardiologists</h4>
+      <ul>
+        <li>• Dr. Aravind Kumar – Apollo Hospitals, Chennai</li>
+        <li>• Dr. Priya Meenakshi – Kauvery Heart Centre</li>
+        <li>• Dr. Ramesh Babu – Fortis Malar Hospital</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h4>🩺 Common Symptoms</h4>
+      <ul>
+        <li>• Chest pain or discomfort</li>
+        <li>• Shortness of breath</li>
+        <li>• Fatigue and dizziness</li>
+        <li>• Irregular heartbeat</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h4>🥗 Suggested Food Habits</h4>
+      <ul>
+        <li>• Eat more fruits, vegetables, and whole grains</li>
+        <li>• Avoid sugary and fried foods</li>
+        <li>• Include fish, nuts, and olive oil</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h4>💪 Lifestyle Tips</h4>
+      <ul>
+        <li>• Exercise 30 minutes daily</li>
+        <li>• Quit smoking and reduce alcohol</li>
+        <li>• Practice yoga or meditation</li>
+        <li>• Schedule regular health check-ups</li>
+      </ul>
+    </div>
+
+  {% else %}
+    <h2 class="text-success-glow"><i class="bi bi-heart-fill"></i> {{ label }}</h2>
+    <p class="lead">Your heart disease risk is <strong>{{ risk }}%</strong>. Excellent! Keep following healthy habits to maintain your heart health.</p>
+
+    <div class="info-section">
+      <h4>💡 Tips to Stay Healthy</h4>
+      <ul>
+        <li>• Continue regular workouts and walking</li>
+        <li>• Eat balanced meals and hydrate well</li>
+        <li>• Manage stress and get proper sleep</li>
+        <li>• Avoid smoking and excess caffeine</li>
+      </ul>
+    </div>
+  {% endif %}
+
+  <a href="{{ url_for('heart_predict') }}" class="btn btn-outline-primary mt-5">
+    <i class="bi bi-arrow-left-circle"></i> Try Again
+  </a>
+
+ <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+      <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+
+</div>
+{% endblock %}

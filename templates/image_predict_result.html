@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #1771b0 0%, #e0c3fc 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .result-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 50px 60px;
+    box-shadow: 0 12px 45px rgba(0,0,0,0.18);
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+  }
+
+  h2 {
+    font-weight: 800;
+    color: #0d6efd;
+  }
+
+  .confidence {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: {% if is_sick %}#dc3545{% else %}#28a745{% endif %};
+    margin-top: 10px;
+  }
+
+  .badge-pred {
+    background: {% if is_sick %}#dc3545{% else %}linear-gradient(90deg, #0d6efd, #00c6ff){% endif %};
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 10px;
+  }
+</style>
+
+<div class="result-card">
+
+  <h2>Image Prediction Result</h2>
+
+  <div class="badge-pred">
+    {{ predicted_class }}
+  </div>
+
+  <div class="confidence">
+    {{ confidence }}%
+  </div>
+
+  <p class="text-muted">Model confidence score</p>
+
+  {% if is_sick %}
+  <hr class="my-4">
+
+  <div class="alert alert-danger text-start">
+    <h5 class="fw-bold">
+      ❤️ Health Advisory (AI Suggested)
+    </h5>
+
+    <ul>
+      {% for tip in solutions %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+
+    <small class="text-muted">
+      ⚠️ These are advisory suggestions only. Please consult a medical professional.
+    </small>
+  </div>
+  {% endif %}
+
+  <div class="mt-4">
+    <a href="{{ url_for('image_predict') }}" class="btn btn-primary">
+      Test Another Image
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+      Dashboard
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

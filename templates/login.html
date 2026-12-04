@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h2 class="auth-title">Welcome Back 💫</h2>
+    <p class="auth-sub">Sign in to continue your HeartCare AI journey</p>
+
+    <form method="post" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="Enter your username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button class="btn primary w-100" type="submit">Login</button>
+    </form>
+
+    <p class="switch-link">
+      Don't have an account?
+      <a href="{{ url_for('register') }}">Create one</a>
+    </p>
+  </div>
+</section>
+
+<style>
+/* 💗 Background */
+.auth-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #207fae, #1332ad, #24aadf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+/* ✨ Card Styling */
+.auth-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 40px 35px;
+  max-width: 400px;
+  width: 100%;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+.auth-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  background: linear-gradient(to right, #fff, #ffd6e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-sub {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 🔤 Form Elements */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+input {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 10px rgba(255, 80, 130, 0.6);
+}
+
+/* 💎 Button */
+.btn.primary {
+  background: #fff;
+  color: #ff2b6a;
+  border-radius: 25px;
+  padding: 12px 0;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  margin-top: 10px;
+}
+
+.btn.primary:hover {
+  background: #ff2b6a;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 80, 130, 0.4);
+  transform: translateY(-2px);
+}
+
+/* 🔗 Switch link */
+.switch-link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.switch-link a:hover {
+  color: #ffe1ef;
+}
+
+/* ✨ Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 30px 25px;
+  }
+  .auth-title { font-size: 26px; }
+}
+</style>
+
+{% endblock %}

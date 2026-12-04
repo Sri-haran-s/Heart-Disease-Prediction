@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-inner text-center">
+    <h1 class="brand-title">💗 HeartCare AI</h1>
+    <p class="lead">
+      Empower your heart health with advanced AI-driven risk prediction, real-time insights,
+      and personalized lifestyle guidance — all in one platform.
+    </p>
+
+    <div class="ctas">
+      {% if current_user.is_authenticated %}
+        <a class="btn primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+        <a class="btn outline" href="{{ url_for('history') }}">My History</a>
+      {% else %}
+        <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
+        <a class="btn outline" href="{{ url_for('login') }}">Sign In</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features text-center">
+  <h2 class="section-title">Why Choose <span>HeartCare AI?</span></h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <i class="bi bi-cpu-fill"></i>
+      <h3>AI-Powered Insights</h3>
+      <p>Our machine learning engine analyzes multiple health parameters to assess your heart risk instantly.</p>
+    </div>
+    <div class="feature">
+      <i class="bi bi-shield-lock-fill"></i>
+      <h3>Secure & Private</h3>
+      <p>Your health data remains encrypted and stored safely — only you control your information.</p>
+    </div>
+    <div class="feature">
+      <i class="bi bi-file-earmark-medical-fill"></i>
+      <h3>Personalized Reports</h3>
+      <p>Download detailed health summaries to share with your cardiologist and track progress effortlessly.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 🌈 HERO STYLING */
+.hero {
+  background: radial-gradient(circle at top right, #ff6f91, #ff9671, #ffc75f);
+  padding: 100px 20px;
+  border-radius: 0 0 60px 60px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: auto;
+}
+
+.brand-title {
+  font-size: 52px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, #ffd6e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fffdfd;
+  margin-bottom: 30px;
+}
+
+.ctas .btn {
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: white;
+  color: #ff4081;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.btn.primary:hover {
+  background: #ff2b6a;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255, 90, 130, 0.6);
+}
+
+.btn.outline {
+  border: 2px solid white;
+  color: white;
+  margin-left: 10px;
+}
+
+.btn.outline:hover {
+  background: white;
+  color: #ff2b6a;
+}
+
+/* 💎 FEATURES SECTION */
+.features {
+  padding: 80px 20px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 50px;
+}
+
+.section-title span {
+  color: #ff2b6a;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.feature {
+  background: #fff;
+  border-radius: 20px;
+  padding: 35px 25px;
+  box-shadow: 0 0 25px rgba(255, 80, 130, 0.15);
+  transition: all 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 35px rgba(255, 80, 130, 0.25);
+}
+
+.feature i {
+  font-size: 40px;
+  color: #ff4f79;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.feature p {
+  font-size: 15px;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-title { font-size: 40px; }
+  .lead { font-size: 16px; }
+  .feature-grid { gap: 20px; }
+}
+</style>
+
+{% endblock %}

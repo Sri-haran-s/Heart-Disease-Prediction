@@ -1,0 +1,32 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+*.db
+*.sqlite3
+
+# User uploaded images
+static/uploads/
+
+# Training dataset
+data/
+
+# Environment variables
+.env
+
+# IDE settings
+.vscode/
+
+# Backup files
+*.zip
+templates1/
+
+# Duplicate CNN model
+model/CNN.model/

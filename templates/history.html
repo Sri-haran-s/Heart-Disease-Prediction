@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #489de8, #3863e4, #2b2b52);
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+  }
+
+  .content-card {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px 50px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease;
+  }
+
+  h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 35px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+  }
+
+  h3 {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  #historyChart {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 40px;
+  }
+
+  .history-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 18px 20px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .history-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.2);
+  }
+
+  .history-item div {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .history-item a {
+    color: #fff;
+    background: #ff2b6a;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .history-item a:hover {
+    background: #fff;
+    color: #ff2b6a;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+  }
+
+  .img-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 12px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<section class="content-card">
+  <h2><i class="bi bi-clock-history"></i> Your Recent Assessments</h2>
+
+  <!-- ================= HEART HISTORY ================= -->
+  <canvas id="historyChart" height="150"></canvas>
+
+  <div id="historyList">
+    <p class="text-center text-light opacity-75">Loading heart history...</p>
+  </div>
+
+  <!-- ================= IMAGE HISTORY ================= -->
+  <h3><i class="bi bi-image"></i> Image Prediction History</h3>
+  <div id="imageHistory">
+    <p class="text-center text-light opacity-75">Loading image history...</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ================= HEART HISTORY ================= */
+  fetch("{{ url_for('api_history_data') }}")
+    .then(r => r.json())
+    .then(data => {
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+
+      if (data.length === 0) {
+        list.innerHTML = '<p class="text-center text-light opacity-75">No heart prediction history found</p>';
+        return;
+      }
+
+      const labels = data.map(d => new Date(d.created_at).toLocaleDateString());
+      const probs = data.map(d => d.probability);
+
+      const ctx = document.getElementById('historyChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels.reverse(),
+          datasets: [{
+            label: 'Risk (%)',
+            data: probs.reverse(),
+            borderColor: '#fff',
+            backgroundColor: 'rgba(255,255,255,0.2)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5,
+            pointBackgroundColor: '#fff'
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false }},
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#fff' },
+              grid: { color: 'rgba(255,255,255,0.2)' }
+            },
+            x: {
+              ticks: { color: '#fff' },
+              grid: { color: 'rgba(255,255,255,0.1)' }
+            }
+          }
+        }
+      });
+
+      data.reverse().forEach(d => {
+        const el = document.createElement("div");
+        el.className = "history-item";
+        el.innerHTML = `
+          <div>
+            <i class="bi bi-heart-pulse"></i>
+            <strong>${d.label}</strong> — ${d.probability}% Risk<br>
+            <small>${new Date(d.created_at).toLocaleString()}</small>
+          </div>
+          <a href="/report/${d.id}/pdf"><i class="bi bi-download"></i> PDF</a>
+        `;
+        list.appendChild(el);
+      });
+    });
+
+  /* ================= IMAGE HISTORY ================= */
+  fetch("{{ url_for('api_image_history') }}")
+    .then(r => r.json())
+    .then(data => {
+      const div = document.getElementById("imageHistory");
+      div.innerHTML = "";
+
+      if (data.length === 0) {
+        div.innerHTML = '<p class="text-center text-light opacity-75">No image prediction history found</p>';
+        return;
+      }
+
+      data.forEach(d => {
+        const el = document.createElement("div");
+        el.className = "history-item";
+        el.innerHTML = `
+          <div style="display:flex;align-items:center;">
+            <img src="/static/uploads/${d.image}" class="img-thumb">
+            <div>
+              <strong>${d.predicted_class}</strong><br>
+              Confidence: ${d.confidence}%<br>
+              <small>${new Date(d.created_at).toLocaleString()}</small>
+            </div>
+          </div>
+        `;
+        div.appendChild(el);
+      });
+    });
+
+});
+</script>
+
+{% endblock %}
